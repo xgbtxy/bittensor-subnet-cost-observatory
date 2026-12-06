@@ -1,0 +1,31 @@
+{
+  "name": "bittensor-subnet-cost-observatory",
+  "version": "1.0.0",
+  "description": "Live Bittensor dTAO Subnet Economics, L1 Subtensor SCALE Telemetry & Decentralized AI Inference Cost Observatory + Streamable HTTP MCP Server",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "bittensor-cost-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "collect:check": "node scripts/collect.mjs --dry-run",
+    "mcp": "node src/mcp-server.mjs",
+    "serve": "node src/mcp-server.mjs",
+    "test": "node --test tests/observatory.test.mjs"
+  },
+  "keywords": [
+    "bittensor",
+    "tao",
+    "dtao",
+    "subtensor",
+    "mcp",
+    "model-context-protocol",
+    "ai-inference",
+    "subnet-analytics",
+    "hackquest"
+  ]
+}

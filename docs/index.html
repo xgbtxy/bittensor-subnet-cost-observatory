@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bittensor Subnet Economics &amp; AI Inference Cost Observatory</title>
+  <meta name="description" content="Live L1 Subtensor Finney SCALE dTAO subnet liquidity, slippage &amp; concentration observatory + Bittensor vs Centralized LLM 80/20 Inference Cost Router &amp; MCP Server.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <h1>
+          Bittensor dTAO Economics &amp; Inference Cost Observatory
+          <span class="brand-badge">L1 SCALE + MCP</span>
+        </h1>
+        <p class="subtitle">
+          Direct Subtensor Finney Mainnet binary telemetry · Live SN64 Chutes vs Frontier LLM 80/20 TCO Router · Concentration &amp; Slippage Redlines
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="pill-block">Finney #--</span>
+        <span class="pill" id="pill-updated">Updated --</span>
+        <button class="btn btn-primary" id="btn-copy-brief" type="button">Copy Daily X / MD Brief</button>
+        <button class="btn" id="btn-copy-mcp" type="button">Copy MCP Config</button>
+        <a class="btn" href="./data/snapshot.json" target="_blank" rel="noopener">Raw JSON</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-strip" aria-label="Network Key Performance Indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Live TAO Spot</div>
+        <div class="kpi-value" id="kpi-tao-price">--</div>
+        <div class="kpi-sub" id="kpi-tao-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active dTAO Subnets</div>
+        <div class="kpi-value" id="kpi-subnets">--</div>
+        <div class="kpi-sub" id="kpi-subnets-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Locked Pool Reserve</div>
+        <div class="kpi-value" id="kpi-tvl">--</div>
+        <div class="kpi-sub" id="kpi-tvl-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Emission HHI / Gini</div>
+        <div class="kpi-value" id="kpi-hhi">--</div>
+        <div class="kpi-sub" id="kpi-hhi-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">80/20 Hybrid LLM Savings</div>
+        <div class="kpi-value" id="kpi-savings">--</div>
+        <div class="kpi-sub" id="kpi-savings-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Risk &amp; Slippage Audit</div>
+        <div class="kpi-value" id="kpi-redlines">--</div>
+        <div class="kpi-sub" id="kpi-redlines-sub">--</div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-quadrant">
+      <div class="panel-header">
+        <div>
+          <h2>1. dTAO Liquidity Depth vs Daily Emission Share Quadrant</h2>
+          <p>Log10 Subtensor AMM TAO reserve vs daily emission share across all active Finney subnets. Bubble size = cumulative on-chain subnet volume; color = health redline state.</p>
+        </div>
+        <div class="chart-toolbar">
+          <button class="btn btn-sm" data-export-svg="stage-quadrant" data-name="bittensor-dtao-quadrant">Export SVG</button>
+          <button class="btn btn-sm" data-export-png="stage-quadrant" data-name="bittensor-dtao-quadrant">Export PNG</button>
+          <button class="btn btn-sm" data-copy-embed="quadrant">Copy &lt;iframe&gt;</button>
+        </div>
+      </div>
+      <div class="svg-stage" id="stage-quadrant"></div>
+    </section>
+
+    <section class="panel" id="panel-comparator">
+      <div class="panel-header">
+        <div>
+          <h2>2. Decentralized Bittensor Inference vs Centralized Frontier API Cost Comparator</h2>
+          <p>Live <code>/v1/models</code> token pricing from Bittensor SN64 (Chutes, including hardware-attested TEE models in USD &amp; native TAO) benchmarked against Anthropic, OpenAI, Google, and DeepSeek.</p>
+        </div>
+        <div class="chart-toolbar">
+          <button class="btn btn-sm" data-export-svg="stage-comparator" data-name="bittensor-llm-cost-comparator">Export SVG</button>
+          <button class="btn btn-sm" data-export-png="stage-comparator" data-name="bittensor-llm-cost-comparator">Export PNG</button>
+          <button class="btn btn-sm" data-copy-embed="comparator">Copy &lt;iframe&gt;</button>
+        </div>
+      </div>
+
+      <div class="router-controls">
+        <div class="control-field">
+          <label for="inp-tokens">Monthly Tokens <span id="lbl-tokens">500M</span></label>
+          <input type="range" id="inp-tokens" min="50" max="5000" step="50" value="500">
+        </div>
+        <div class="control-field">
+          <label for="inp-io">Prompt Share <span id="lbl-io">70% in / 30% out</span></label>
+          <input type="range" id="inp-io" min="20" max="90" step="5" value="70">
+        </div>
+        <div class="control-field">
+          <label for="inp-offload">Bittensor Route <span id="lbl-offload">80% BT / 20% Frontier</span></label>
+          <input type="range" id="inp-offload" min="0" max="100" step="5" value="80">
+        </div>
+        <div class="control-field">
+          <label for="sel-bt-model">Bittensor Primary Model</label>
+          <select id="sel-bt-model"></select>
+        </div>
+        <div class="control-field">
+          <label for="sel-ce-model">Centralized Fallback API</label>
+          <select id="sel-ce-model"></select>
+        </div>
+      </div>
+
+      <div class="tco-cards">
+        <div class="tco-card">
+          <div class="kpi-label">100% Centralized Spend</div>
+          <div class="kpi-value" id="tco-centralized">--</div>
+          <div class="kpi-sub" id="tco-centralized-sub">--</div>
+        </div>
+        <div class="tco-card">
+          <div class="kpi-label">100% Bittensor SN64 Spend</div>
+          <div class="kpi-value" id="tco-bittensor">--</div>
+          <div class="kpi-sub" id="tco-bittensor-sub">--</div>
+        </div>
+        <div class="tco-card highlight">
+          <div class="kpi-label">Hybrid Routed Monthly TCO</div>
+          <div class="kpi-value" id="tco-hybrid">--</div>
+          <div class="kpi-sub" id="tco-hybrid-sub">--</div>
+        </div>
+        <div class="tco-card highlight">
+          <div class="kpi-label">Net Annual USD Saved</div>
+          <div class="kpi-value" id="tco-annual">--</div>
+          <div class="kpi-sub" id="tco-annual-sub">--</div>
+        </div>
+      </div>
+
+      <div class="svg-stage" id="stage-comparator"></div>
+    </section>
+
+    <section class="panel" id="panel-concentration">
+      <div class="panel-header">
+        <div>
+          <h2>3. Finney Emission Concentration, L1 Swap Slippage &amp; Coldkey Cluster Redlines</h2>
+          <p>Audits thin alpha pools where high TAO emission outpaces AMM depth, 100-TAO <code>swap_simSwapTaoForAlpha</code> price impact, UID burn walls, and multi-subnet owner coldkeys.</p>
+        </div>
+        <div class="chart-toolbar">
+          <button class="btn btn-sm" data-export-svg="stage-concentration" data-name="bittensor-concentration-waterfall">Export SVG</button>
+          <button class="btn btn-sm" data-export-png="stage-concentration" data-name="bittensor-concentration-waterfall">Export PNG</button>
+          <button class="btn btn-sm" data-copy-embed="concentration">Copy &lt;iframe&gt;</button>
+        </div>
+      </div>
+
+      <div class="split-two">
+        <div class="svg-stage" id="stage-concentration"></div>
+        <div>
+          <h3 style="margin:0 0 10px;font-size:0.92rem;">Multi-Subnet Operator Coldkey Clusters &amp; Critical Alerts</h3>
+          <div class="cluster-list" id="cluster-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-explorer">
+      <div class="panel-header">
+        <div>
+          <h2>4. Live Finney dTAO Subnet Scorecard Explorer</h2>
+          <p>Every active Bittensor subnet with live Subtensor SCALE reserves, EMA divergence, L1 100-TAO swap slippage, UID saturation, registration burn, and Taostats explorer links.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="inp-search" placeholder="Search NetUID, subnet name, symbol, description, or coldkey cluster...">
+        <select id="sel-category">
+          <option value="all">All Categories</option>
+          <option value="AI Inference & Serverless">AI Inference &amp; Serverless</option>
+          <option value="GPU & Confidential Compute">GPU &amp; Confidential Compute</option>
+          <option value="Agents & Coding">Agents &amp; Coding</option>
+          <option value="Training & RL">Training &amp; RL</option>
+          <option value="Data, Markets & Specialized">Data, Markets &amp; Specialized</option>
+        </select>
+        <select id="sel-status">
+          <option value="all">All Health States</option>
+          <option value="healthy">Healthy Only</option>
+          <option value="watch">Watch Only</option>
+          <option value="redline">Critical Redlines Only</option>
+          <option value="cluster">Multi-Subnet Owner (&gt;=2)</option>
+        </select>
+        <select id="sel-sort">
+          <option value="emission">Sort: Daily TAO Emission</option>
+          <option value="liquidity">Sort: TAO Pool Reserve</option>
+          <option value="score">Sort: Economics Score</option>
+          <option value="slippage">Sort: 100-TAO Slippage (High-&gt;Low)</option>
+          <option value="burn">Sort: Miner Registration Burn</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subnet</th>
+              <th>Category</th>
+              <th class="num">Daily Emission</th>
+              <th class="num">Share</th>
+              <th class="num">TAO Reserve</th>
+              <th class="num">Spot / EMA</th>
+              <th class="num">100τ Slippage</th>
+              <th class="num">UIDs / Burn</th>
+              <th class="num">Score</th>
+              <th>Health &amp; Diagnostics</th>
+            </tr>
+          </thead>
+          <tbody id="subnet-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-mcp">
+      <div class="panel-header">
+        <div>
+          <h2>5. Streamable HTTP MCP Server for AI Coding Agents &amp; Subnet Builders</h2>
+          <p>Run locally with <code>npm run mcp</code> (Node &gt;=20, zero npm install bloat) to expose <code>get_bittensor_subnet_snapshot</code>, <code>compare_tao_vs_centralized_llm</code>, and <code>audit_subnet_concentration</code> over JSON-RPC 2.0 <code>POST /mcp</code>.</p>
+        </div>
+      </div>
+      <pre class="code-block" id="mcp-snippet">{
+  "mcpServers": {
+    "bittensor-cost-observatory": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:8788/mcp"
+    }
+  }
+}</pre>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
