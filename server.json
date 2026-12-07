@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xgbtxy/bittensor-subnet-cost-observatory",
+  "title": "Bittensor Subnet Cost Observatory MCP",
+  "description": "Live Bittensor dTAO subnet economics, AMM slippage, concentration & decentralized LLM cost MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://xgbtxy.github.io/bittensor-subnet-cost-observatory/",
+  "repository": {
+    "url": "https://github.com/xgbtxy/bittensor-subnet-cost-observatory",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/xgbtxy/bittensor-subnet-cost-observatory/releases/download/v1.0.0/bittensor-subnet-cost-observatory-mcp.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "5e56eb253cf60af0a194ec9ffa028df8a343e2df07f6ff62768addfee325d200",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.2",
+  "name": "bittensor-subnet-cost-observatory-mcp",
+  "display_name": "Bittensor Subnet Cost Observatory MCP",
+  "version": "1.0.0",
+  "description": "Live Bittensor dTAO subnet economics, AMM slippage, concentration & decentralized LLM cost MCP.",
+  "author": {
+    "name": "xgbtxy",
+    "url": "https://github.com/xgbtxy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xgbtxy/bittensor-subnet-cost-observatory"
+  },
+  "homepage": "https://xgbtxy.github.io/bittensor-subnet-cost-observatory/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/mcp-server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/mcp-server.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "get_bittensor_subnet_snapshot",
+      "description": "Query live Bittensor Finney dTAO subnet economics, AMM pool reserves, spot vs EMA prices, 100-TAO slippage bps, and UID utilization."
+    },
+    {
+      "name": "compare_tao_vs_centralized_llm",
+      "description": "Compare Bittensor decentralized LLM inference pricing (SN64 Chutes) against centralized frontier APIs with 80/20 hybrid routing TCO."
+    },
+    {
+      "name": "audit_subnet_concentration",
+      "description": "Audit Bittensor Finney emission HHI, Gini coefficients, multi-subnet owner clusters, and thin alpha-pool liquidity redlines."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

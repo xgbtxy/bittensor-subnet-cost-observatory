@@ -8,12 +8,15 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "bittensor-cost-mcp": "./src/mcp-server.mjs"
+    "bittensor-cost-mcp": "./src/mcp-server.mjs",
+    "bittensor-subnet-cost-observatory-mcp": "./bin/mcp-server.mjs"
   },
   "scripts": {
     "collect": "node scripts/collect.mjs",
     "collect:check": "node scripts/collect.mjs --dry-run",
     "mcp": "node src/mcp-server.mjs",
+    "mcp:stdio": "node bin/mcp-server.mjs",
+    "pack:mcpb": "node scripts/pack-mcpb.mjs",
     "serve": "node src/mcp-server.mjs",
     "test": "node --test tests/observatory.test.mjs"
   },
