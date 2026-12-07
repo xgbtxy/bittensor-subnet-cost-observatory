@@ -14,7 +14,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/xgbtxy/bittensor-subnet-cost-observatory/releases/download/v1.0.0/bittensor-subnet-cost-observatory-mcp.mcpb",
       "version": "1.0.0",
-      "fileSha256": "5e56eb253cf60af0a194ec9ffa028df8a343e2df07f6ff62768addfee325d200",
+      "fileSha256": "3afaebecc7eb291e5cd5d4cb1fdef60cbe4b33d6544a2a49e40d64678b7f22cc",
       "transport": {
         "type": "stdio"
       }
