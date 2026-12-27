@@ -1,37 +1,37 @@
 # Bittensor dTAO Subnet Economics & Inference Cost Brief
 
-- **Captured (UTC)**: `2026-12-27T13:13:19.738Z` · **Finney Block**: `#9,814,395`
-- **TAO Spot**: **$186.96** (+4.94% 24h) · **Market Cap**: $2.19B
-- **Active dTAO Subnets**: **144** · **Locked AMM Reserve**: **1,843,426 TAO** ($689.3M bilateral depth)
-- **Emission Concentration**: **HHI 306.3** (Distributed / Competitive) · **Gini 0.7545** · **Top-5 Share 28.51%**
+- **Captured (UTC)**: `2026-12-27T22:14:48.812Z` · **Finney Block**: `#9,817,102`
+- **TAO Spot**: **$184.32** (+0.95% 24h) · **Market Cap**: $2.16B
+- **Active dTAO Subnets**: **145** · **Locked AMM Reserve**: **1,841,688 TAO** ($678.9M bilateral depth)
+- **Emission Concentration**: **HHI 311.4** (Distributed / Competitive) · **Gini 0.7474** · **Top-5 Share 29.24%**
 
 ## 1. Top Emission Subnets vs Pool Depth Coverage
 | Subnet | Daily Emission | Share | TAO Pool Reserve | Coverage | 100-TAO Slippage | Status |
 |---|---:|---:|---:|---:|---:|---|
-| [SN135 Layer 1](https://taostats.io/subnets/135) | 126.5 TAO ($23,641) | 7.87% | 2,444 TAO | 19.3d | 3.98% | `WATCH` |
-| [SN51 lium.io](https://taostats.io/subnets/51) | 117.9 TAO ($22,048) | 7.34% | 194,939 TAO | 999+d | 0.10% | `WATCH` |
-| [SN35 TTedu](https://taostats.io/subnets/35) | 83.5 TAO ($15,611) | 5.20% | 1,762 TAO | 21.1d | 5.42% | `WATCH` |
-| [SN141 TensorArx](https://taostats.io/subnets/141) | 72.7 TAO ($13,588) | 4.52% | 602 TAO | 8.3d | 14.28% | `REDLINE` |
-| [SN92 REAX](https://taostats.io/subnets/92) | 57.5 TAO ($10,755) | 3.58% | 5,703 TAO | 99.1d | 1.77% | `WATCH` |
+| [SN51 lium.io](https://taostats.io/subnets/51) | 120.0 TAO ($22,124) | 9.03% | 196,628 TAO | 999+d | 0.10% | `REDLINE` |
+| [SN135 Layer 1](https://taostats.io/subnets/135) | 96.8 TAO ($17,841) | 7.28% | 2,321 TAO | 24d | 4.18% | `WATCH` |
+| [SN92 REAX](https://taostats.io/subnets/92) | 58.9 TAO ($10,856) | 4.43% | 5,795 TAO | 98.4d | 1.74% | `WATCH` |
+| [SN35 TTedu](https://taostats.io/subnets/35) | 58.1 TAO ($10,716) | 4.37% | 1,665 TAO | 28.6d | 5.71% | `HEALTHY` |
+| [SN64 Chutes](https://taostats.io/subnets/64) | 54.7 TAO ($10,086) | 4.12% | 184,521 TAO | 999+d | 0.10% | `HEALTHY` |
 
 ## 2. Deepest Liquidity Anchors
-- **SN51 lium.io** (`GPU & Confidential Compute`): **194,939 TAO** reserve ($72.89M bilateral TVL), spot `0.12186 TAO` (+0.77% vs EMA).
-- **SN64 Chutes** (`AI Inference & Serverless`): **184,323 TAO** reserve ($68.92M bilateral TVL), spot `0.05851 TAO` (+1.27% vs EMA).
-- **SN4 Targon** (`AI Inference & Serverless`): **128,758 TAO** reserve ($48.15M bilateral TVL), spot `0.04587 TAO` (+0.20% vs EMA).
+- **SN51 lium.io** (`GPU & Confidential Compute`): **196,628 TAO** reserve ($72.48M bilateral TVL), spot `0.12401 TAO` (+1.60% vs EMA).
+- **SN64 Chutes** (`AI Inference & Serverless`): **184,521 TAO** reserve ($68.02M bilateral TVL), spot `0.05865 TAO` (+0.74% vs EMA).
+- **SN4 Targon** (`AI Inference & Serverless`): **128,300 TAO** reserve ($47.30M bilateral TVL), spot `0.04556 TAO` (-0.56% vs EMA).
 
 ## 3. 80/20 Hybrid AI Inference Routing Benchmark (500M tokens/mo, 70/30 I/O)
-- **Bittensor Primary (80%)**: `Qwen/Qwen3.8-27B-TEE` @ **$0.520/1M** (`0.00278 TAO/1M`, TEE: `true`)
+- **Bittensor Primary (80%)**: `Qwen/Qwen3.8-27B-TEE` @ **$0.520/1M** (`0.00282 TAO/1M`, TEE: `true`)
 - **Centralized Fallback (20%)**: `google/gemini-2.5-pro-preview` @ **$3.875/1M**
 - **Monthly Spend**: **$595.7** vs **$1,937.5** pure centralized -> **69.3% savings ($16,101.6/yr)**.
 
-## 4. Concentration & Thin-Pool Redlines (7 Critical / 24 Watch)
-- **SN141 TensorArx**: `THIN_ALPHA_LIQUIDITY` (4.52% emission share backed by only 602.2 TAO reserve (8.3d emission coverage)); `HIGH_AMM_SLIPPAGE` (100 TAO alpha order incurs 14.28% price impact (1428 bps)); `SPOT_EMA_DIVERGENCE` (Spot alpha price (0.02429 TAO) diverges +17.2% from on-chain EMA)
-- **SN140 Honmono**: `THIN_ALPHA_LIQUIDITY` (3.13% emission share backed by only 365.9 TAO reserve (7.3d emission coverage)); `HIGH_AMM_SLIPPAGE` (100 TAO alpha order incurs 21.49% price impact (2149 bps)); `SPOT_EMA_DIVERGENCE` (Spot alpha price (0.02108 TAO) diverges +27.3% from on-chain EMA)
-- **SN130 Atlas**: `THIN_ALPHA_LIQUIDITY` (2.17% emission share backed by only 828.5 TAO reserve (23.7d emission coverage)); `HIGH_AMM_SLIPPAGE` (100 TAO alpha order incurs 10.81% price impact (1081 bps)); `MINER_BURN_WALL` (UID table 100% full (256/256) with 1.000 TAO registration burn)
+## 4. Concentration & Thin-Pool Redlines (8 Critical / 22 Watch)
+- **SN51 lium.io**: `EMISSION_WHALE_SHARE` (Captures 9.03% of total Finney subnet TAO emission); `MINER_BURN_WALL` (UID table 100% full (256/256) with 0.500 TAO registration burn)
+- **SN141 TensorArx**: `THIN_ALPHA_LIQUIDITY` (1.93% emission share backed by only 611.0 TAO reserve (23.8d emission coverage)); `HIGH_AMM_SLIPPAGE` (100 TAO alpha order incurs 14.10% price impact (1410 bps)); `SPOT_EMA_DIVERGENCE` (Spot alpha price (0.02347 TAO) diverges +10.5% from on-chain EMA)
+- **SN82 Noah**: `SPOT_EMA_DIVERGENCE` (Spot alpha price (0.00805 TAO) diverges -13.1% from on-chain EMA); `MINER_BURN_WALL` (UID table 100% full (82/82) with 10.818 TAO registration burn)
 
 ## 5. Ready-to-Post X / Developer Thread Snippet
-> Bittensor Finney Block #9814395 dTAO Pulse:
-> • 144 active subnets | 1,843,426 TAO locked in subnet AMM pools
-> • Deepest pools: SN51 lium.io (195k TAO), SN64 Chutes (184k TAO), SN4 Targon (129k TAO)
+> Bittensor Finney Block #9817102 dTAO Pulse:
+> • 145 active subnets | 1,841,688 TAO locked in subnet AMM pools
+> • Deepest pools: SN51 lium.io (197k TAO), SN64 Chutes (185k TAO), SN4 Targon (128k TAO)
 > • 80/20 hybrid LLM routing (SN64 · Qwen3.8-27B-TEE + Google: Gemini 2.5 Pro Preview 06-05) cuts 500M-tok/mo spend by 69.3% ($16,101.6/yr)
-> • Flagged 7 thin-liquidity/slippage redlines across Finney.
+> • Flagged 8 thin-liquidity/slippage redlines across Finney.
